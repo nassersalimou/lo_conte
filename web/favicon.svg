@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#16181c"/>
+  <!-- deux silhouettes qui s'échangent leur place -->
+  <circle cx="23" cy="24" r="9" fill="#ffd86b"/>
+  <path d="M8 50 Q8 35 23 35 Q38 35 38 50 Z" fill="#ffd86b"/>
+  <circle cx="41" cy="24" r="9" fill="#7db0f2" fill-opacity=".92"/>
+  <path d="M26 50 Q26 35 41 35 Q56 35 56 50 Z" fill="#7db0f2" fill-opacity=".92"/>
+  <path d="M20 11 Q32 3 44 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M41 6.5 L45 11.5 L39 12.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

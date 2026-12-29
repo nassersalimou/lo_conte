@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>lo_conte, un jeu d'échange de corps</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#16181c">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="lien-evitement" href="#fab-agir">Aller au menu des actions</a>
+
+<main id="accueil" aria-labelledby="titre-accueil">
+  <header class="entete">
+    <h1>lo_conte</h1>
+    <div class="reglages" role="group" aria-label="Réglages d'affichage">
+      <button type="button" class="reglage-moins" aria-label="Réduire la taille du texte">A−</button>
+      <button type="button" class="reglage-plus" aria-label="Agrandir la taille du texte">A+</button>
+      <button type="button" class="reglage-contraste" aria-pressed="false">Contraste élevé</button>
+    </div>
+  </header>
+  <div class="page-accueil">
+    <h2 id="titre-accueil">Tu te réveilles dans le corps de quelqu'un d'autre</h2>
+    <p>Tu ne sais pas qui tu es, ni où est ton corps. Tu ne peux pas dire que tu as changé de corps. Fouille, observe, parle, et comprends ce que ce corps doit faire avant qu'il ne soit trop tard.</p>
+    <p id="info-quota" class="discret" aria-live="polite"></p>
+    <div class="ligne">
+      <button type="button" id="nouvelle" class="principal">Nouvelle partie</button>
+    </div>
+    <details class="code-perso">
+      <summary>Code perso</summary>
+      <label for="code-perso">Code (facultatif)</label>
+      <input id="code-perso" type="password" autocomplete="off">
+    </details>
+    <p id="erreur-accueil" class="erreur" role="alert"></p>
+  </div>
+</main>
+
+<!-- ÉCRAN DE JEU : la scène occupe tout l'écran, tout le reste flotte par-dessus -->
+<section id="jeu" class="ecran" hidden aria-label="Partie en cours">
+  <img id="decor" class="fond" alt="" hidden>
+  <div id="decor-attente" class="fond decor-attente" aria-hidden="true">Décor en cours de création…</div>
+  <div id="scene-persos" class="persos" aria-hidden="true"></div>
+  <div class="voile-bas" aria-hidden="true"></div>
+  <div id="reveil" class="reveil" aria-hidden="true" hidden><i class="paupiere haut"></i><i class="paupiere bas"></i></div>
+  <div id="rideau" class="rideau" aria-hidden="true"></div>
+
+  <div class="hud">
+    <div class="bandeau" aria-label="État">
+      <span id="b-corps"></span>
+      <span id="b-heure"></span>
+      <span id="b-phase"></span>
+      <span id="b-souvenirs"></span>
+      <span id="b-soupcon" class="soupcon" hidden></span>
+    </div>
+    <button type="button" id="fab-reglages" class="rond" data-ouvre="reglages" aria-label="Réglages d'affichage">⚙</button>
+  </div>
+
+  <figure id="vignette" class="vignette" hidden aria-hidden="true"><img id="vignette-img" alt=""></figure>
+
+  <p id="erreur-jeu" class="erreur toast" role="alert"></p>
+
+  <div id="sous-titres" class="sous-titres" role="log" aria-live="polite" aria-label="Dernier échange" tabindex="0"></div>
+
+  <nav class="fabs" aria-label="Menu du jeu">
+    <button type="button" id="fab-agir" class="fab brille" data-ouvre="agir"><span class="ico" aria-hidden="true">✋</span> Agir</button>
+    <button type="button" id="fab-parler" class="fab" data-ouvre="parler"><span class="ico" aria-hidden="true">💬</span> Parler <span id="pastille-parler" class="pastille" hidden>!</span></button>
+    <button type="button" id="fab-carnet" class="fab" data-ouvre="carnet"><span class="ico" aria-hidden="true">📓</span> Carnet <span id="n-indices" class="pastille">0</span></button>
+    <button type="button" id="fab-histo" class="fab" data-ouvre="histo"><span class="ico" aria-hidden="true">📜</span> Historique</button>
+  </nav>
+
+  <!-- PANNEAU FLOTTANT (une seule boîte, plusieurs contenus) : la scène reste visible derrière -->
+  <div id="panneau" class="panneau" hidden>
+    <div class="panneau-fond" id="panneau-fond"></div>
+    <div class="panneau-boite" role="dialog" aria-modal="true" aria-labelledby="panneau-titre">
+      <div class="panneau-entete">
+        <h2 id="panneau-titre"></h2>
+        <button type="button" id="panneau-fermer" class="rond" aria-label="Fermer le panneau">✕</button>
+      </div>
+
+      <div id="vue-agir" hidden>
+        <p class="discret">Choisis ce que tu fais. Le ⏱ indique que du temps passe.</p>
+        <div id="liste-actions" class="cartes"></div>
+        <h3 id="titre-options" hidden>Dans cette situation</h3>
+        <div id="liste-options" class="cartes"></div>
+        <form id="form-libre" class="parler">
+          <label for="saisie-libre">Ou décris ce que tu fais</label>
+          <div class="ligne">
+            <input id="saisie-libre" type="text" maxlength="200" autocomplete="off" placeholder="Ex. : regarder sous le lit, appeler l'école…">
+            <button type="submit" class="principal">Tenter</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="vue-parler" hidden>
+        <p class="discret">Parler à <strong id="nom-proche">…</strong></p>
+        <div id="liste-choix" class="cartes cartes-choix"></div>
+        <form id="form-parler" class="parler">
+          <label for="saisie">Ou écris ta propre réplique</label>
+          <div class="ligne">
+            <input id="saisie" type="text" maxlength="300" autocomplete="off" placeholder="Écris ce que tu veux dire…">
+            <button type="submit" class="principal">Dire</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="vue-carnet" hidden>
+        <ul id="liste-indices"></ul>
+        <h3 id="titre-souvenirs" hidden>Souvenirs de ta vie d'avant</h3>
+        <ul id="liste-souvenirs" class="souvenirs"></ul>
+        <p id="carnet-vide" class="discret">Aucun indice pour l'instant. Fouille, observe, parle.</p>
+      </div>
+
+      <div id="vue-histo" hidden>
+        <p id="scene-texte" class="discret"></p>
+        <div id="journal" class="journal" role="log" aria-live="off" aria-label="Historique complet" tabindex="0"></div>
+      </div>
+
+      <div id="vue-reglages" hidden>
+        <div class="reglages" role="group" aria-label="Réglages d'affichage">
+          <button type="button" class="reglage-moins" aria-label="Réduire la taille du texte">A−</button>
+          <button type="button" class="reglage-plus" aria-label="Agrandir la taille du texte">A+</button>
+          <button type="button" class="reglage-contraste" aria-pressed="false">Contraste élevé</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="fin" class="fin" hidden aria-labelledby="titre-fin" tabindex="-1">
+    <div class="fin-boite">
+      <h2 id="titre-fin"></h2>
+      <p id="texte-fin"></p>
+      <p id="etiquette-fin" class="discret"></p>
+      <p id="invite-choix" class="discret" hidden>Un dernier choix t'attend :</p>
+      <div id="choix-fin" class="cartes"></div>
+      <div id="bloc-rates" hidden>
+        <h3>Ce que tu n'avais pas encore vu</h3>
+        <ul id="rates-fin"></ul>
+      </div>
+      <p id="proto-fin" class="discret"></p>
+      <button type="button" id="rejouer" class="principal" hidden>Rejouer</button>
+    </div>
+  </section>
+</section>
+
+<script src="jeu.js"></script>
+</body>
+</html>

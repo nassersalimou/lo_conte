@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+# Données locales et fichiers de travail personnels
+data/
+node_modules/
+*.log
+.agents/
+.claude/
+CLAUDE.md
+NOTES_PERSO.md
+PLAN.md
+CONCEPT.md
+DESIGN.md
+INTERFACE.md
+SCHEMAS.md
+PROMPTS.md
+RESULTATS-FAISABILITE.md
+outils/brut/
+outils/generer_*.mjs
+tests/faisabilite.mjs
+tests/vertex*.mjs
+tests/essai_*.mjs
+tests/resultats-*.json
+tests/sortie/

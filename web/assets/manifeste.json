@@ -1,0 +1,186 @@
+{
+  "decors": [
+    {
+      "id": "salon_cosy",
+      "fichier": "decors/salon_cosy.png",
+      "lieu": "logement",
+      "description": "Un salon chaleureux : canapé beige, table basse en bois, bibliothèque et plantes vertes. La lumière de l'après-midi entre par la fenêtre."
+    },
+    {
+      "id": "salon_moderne",
+      "fichier": "decors/salon_moderne.png",
+      "lieu": "logement",
+      "description": "Un salon moderne et sobre : canapé gris, télévision, une lampe et un tapis. La lumière du soir est douce."
+    },
+    {
+      "id": "cuisine",
+      "fichier": "decors/cuisine.png",
+      "lieu": "logement",
+      "description": "Une petite cuisine de famille : table en bois, deux chaises, un réfrigérateur couvert de dessins et d'aimants."
+    },
+    {
+      "id": "chambre",
+      "fichier": "decors/chambre.png",
+      "lieu": "logement",
+      "description": "Une chambre rangée : un lit défait, une armoire, une lampe de chevet et une chaise avec des vêtements."
+    },
+    {
+      "id": "studio",
+      "fichier": "decors/studio.png",
+      "lieu": "logement",
+      "description": "Un petit studio : canapé-lit, coin cuisine, bureau près de la fenêtre et quelques affiches au mur."
+    },
+    {
+      "id": "entree",
+      "fichier": "decors/entree.png",
+      "lieu": "logement",
+      "description": "L'entrée d'un appartement : porte-manteau, chaussures près de la porte, crochet à clés et miroir."
+    }
+  ],
+  "personnages": [
+    {
+      "id": "f_01",
+      "genre": "femme",
+      "dossier": "personnages/f_01",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "h_01",
+      "genre": "homme",
+      "dossier": "personnages/h_01",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "f_02",
+      "genre": "femme",
+      "dossier": "personnages/f_02",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "h_02",
+      "genre": "homme",
+      "dossier": "personnages/h_02",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "f_03",
+      "genre": "femme",
+      "dossier": "personnages/f_03",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "h_03",
+      "genre": "homme",
+      "dossier": "personnages/h_03",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "f_04",
+      "genre": "femme",
+      "dossier": "personnages/f_04",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "h_04",
+      "genre": "homme",
+      "dossier": "personnages/h_04",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "f_05",
+      "genre": "femme",
+      "dossier": "personnages/f_05",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "h_05",
+      "genre": "homme",
+      "dossier": "personnages/h_05",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "f_06",
+      "genre": "femme",
+      "dossier": "personnages/f_06",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    },
+    {
+      "id": "h_06",
+      "genre": "homme",
+      "dossier": "personnages/h_06",
+      "images": {
+        "neutre": "neutre.png",
+        "parle": "parle.png",
+        "inquiet": "inquiet.png",
+        "amuse": "amuse.png",
+        "hostile": "hostile.png"
+      }
+    }
+  ]
+}

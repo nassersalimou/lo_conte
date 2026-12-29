@@ -1,0 +1,12 @@
+{
+  "name": "lo_conte",
+  "version": "1.0.0",
+  "description": "Jeu d'enquête et d'échange de corps, avec des personnages joués par une IA",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node serveur/serveur.mjs",
+    "test": "node tests/unitaires.mjs"
+  }
+}
